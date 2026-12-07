@@ -1,77 +1,36 @@
-# Lab 3 — Behavior
+# Name of Your System
 
-## Sequence diagram: UC2 Do Something Else
+_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
+what goes wrong?_
 
-<!-- Replace the title with the number and the name of YOUR main use case — the one you specified in Lab 1. -->
-
-```mermaid
-sequenceDiagram
-    actor User as Role One
-    participant Web as Web App
-    participant API
-    participant DB as Database
-
-    User->>Web: do something
-    Web->>API: POST /things
-    API->>DB: read what the rule needs
-    DB-->>API: rows
-    alt the rule says no
-        API-->>Web: 409 Conflict, with the reason
-        Web-->>User: shows the reason
-    else it is allowed
-        API->>DB: insert the thing
-        DB-->>API: saved
-        API-->>Web: 201 Created, with the thing
-        Web-->>User: shows the result
-    end
-```
-
-How it follows the use case:
-
-| Use case | In the diagram |
+| | |
 |---|---|
-| steps _TODO_ | _TODO: which messages_ |
-| extension _TODO_ | _TODO: which branch of `alt`_ |
+| **Author** | _TODO: Surname Name, group_ |
+| **Roles** | _TODO: at least two human roles_ |
+| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
+| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
+| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
 
-## State machine: SecondClass
+## Labs
 
-<!-- Replace SecondClass with the name of YOUR entity with a life cycle. -->
+| Lab | What is in it | Page |
+|---|---|---|
+| 1 — Requirements | use case diagram; the specification of one use case | [docs/1-requirements](docs/1-requirements/README.md) |
+| 2 — Structure and data | class diagram; ERD; how one maps to the other | [docs/2-structure](docs/2-structure/README.md) |
+| 3 — Behavior | one sequence diagram; one state machine with its state-event table | [docs/3-behavior](docs/3-behavior/README.md) |
+| 4 — Architecture | C4 model: system context and container views; one decision record | [docs/4-architecture](docs/4-architecture/README.md) |
+| 5 — Build and check | the code of the main use case, and the code compared with the models | [docs/5-build](docs/5-build/README.md) |
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> StateOne : create
-    StateOne --> StateTwo : eventOne [guard] / effect
-    StateOne --> StateFour : eventTwo
-    StateTwo --> StateThree : eventThree
-    StateThree --> [*]
-    StateFour --> [*]
-```
+How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
-The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
+## Business rules
 
-## State-event table
+The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
+you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
 
-Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an
-error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state).
-No cell stays empty.
+| # | Rule |
+|---|---|
+| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
+| BR-2 | _TODO_ |
 
-| State \ Event | eventOne | eventTwo | eventThree |
-|---|---|---|---|
-| **StateOne** | → StateTwo, if the guard holds; else reject | → StateFour | _TODO_ |
-| **StateTwo** | _TODO_ | _TODO_ | → StateThree |
-| **StateThree** | _TODO_ | _TODO_ | _TODO_ |
-| **StateFour** | _TODO_ | _TODO_ | _TODO_ |
-
-## Findings
-
-| # | Cell | What the table showed | Decision |
-|---|---|---|---|
-| **F1** | _TODO: State × event_ | _TODO: what you had not thought about_ | _TODO: what you decided, and what you changed in the diagram_ |
-
-## Tests that follow from the model (optional now — you automate at least one in Lab 5)
-
-| Test | Events | Expected | Covers |
-|---|---|---|---|
-| TC1 | _TODO_ | _TODO_ | the main path |
-| TC2 | _TODO_ | _TODO_ | a "reject" cell |
+<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
