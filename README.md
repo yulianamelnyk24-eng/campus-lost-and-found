@@ -1,15 +1,14 @@
-# Name of Your System
+# Campus Lost & Found
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Campus Lost & Found is a university lost and found management system that helps students report found items and recover their lost belongings. Students can browse a list of found items, submit reports about items they have found, and send claims to recover their belongings. Administrators review submitted claims and manage the return of items to their owners. Currently, lost and found information is often shared through university chats, social media groups, or word of mouth, which makes information difficult to find and track. The system provides one centralized place for managing found items and return requests.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Yuliana Melnyk, IPZ-32 |
+| **Roles** | Student, Administrator |
+| **Main use case** | Submit Claim |
+| **Entity with a life cycle** | Claim: Submitted → Approved, Rejected or Withdrawn |
+| **External system** | E-mail Notification Service |
 
 ## Labs
 
@@ -25,12 +24,7 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | Only authenticated university students can submit claims for found items. |
+| BR-2 | Each found item can have at most one approved claim. |
