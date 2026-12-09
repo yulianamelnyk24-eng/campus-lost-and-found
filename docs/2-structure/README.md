@@ -4,7 +4,6 @@
 ## Class diagram (domain model)
 
 ```mermaid
-
 classDiagram
     direction LR
 
@@ -62,13 +61,12 @@ How to read it:
 
 
 
-A rule that the diagram cannot show: Each found item can have at most one approved claim. This rule will be enforced by the system when a claim is approved.
+A rule that the diagram cannot show: Each found item can have at most one approved claim. This rule will be enforced by a partial unique index in the database on found_item_id for claims with the status Approved.
 
 
 ## ERD
 
 ```mermaid
-
 erDiagram
     students ||--o{ found_items : reports
     students ||--o{ claims : submits
@@ -99,7 +97,7 @@ erDiagram
         integer id PK
         integer student_id FK
         integer found_item_id FK
-        integer administrator_id FK
+        integer administrator_id FK "nullable"
         text supporting_information
         text status
     }
@@ -125,7 +123,7 @@ erDiagram
 | `Student "1" -- "0..*" FoundItem` | `found_items.student_id` FK | one-to-many: the foreign key is on the "many" side |
 | `Student "1" -- "0..*" Claim` | `claims.student_id` FK | one-to-many: the foreign key is on the "many" side |
 | `FoundItem "1" -- "0..*" Claim` | `claims.found_item_id` FK | one-to-many: the foreign key is on the "many" side |
-| `Administrator "0..1" -- "0..*" Claim` | `claims.administrator_id` FK | one-to-many: the foreign key is on the "many" side; it is optional |
+| `Administrator "0..1" -- "0..*" Claim` | `claims.administrator_id` FK (nullable) | one-to-many: the foreign key is on the "many" side; it is optional because a claim may not yet have been reviewed |
 | `Administrator "1" -- "0..*" ItemHandover` | `item_handovers.administrator_id` FK | one-to-many: the foreign key is on the "many" side |
 | `Claim "1" -- "0..1" ItemHandover` | `item_handovers.claim_id` FK, UK | one-to-one optional: a unique foreign key allows at most one handover per claim |
 | `status : ClaimStatus` | `claims.status` column | an enumeration becomes a text column with a fixed list of values |
