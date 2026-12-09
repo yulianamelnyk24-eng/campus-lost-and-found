@@ -61,24 +61,56 @@ How to read it:
 - One Claim can result in zero or one ItemHandover; each ItemHandover belongs to exactly one Claim.
 
 
-A rule that the diagram cannot show: _TODO (if you have one)_
+
+A rule that the diagram cannot show: Each found item can have at most one approved claim. This rule will be enforced by the system when a claim is approved.
+
 
 ## ERD
 
 ```mermaid
+
 erDiagram
-    first_classes ||--o{ second_classes : verb
-    first_classes {
+    students ||--o{ found_items : reports
+    students ||--o{ claims : submits
+    found_items ||--o{ claims : "is for"
+    administrators o|--o{ claims : reviews
+    administrators ||--o{ item_handovers : records
+    claims ||--o| item_handovers : "results in"
+
+    students {
         integer id PK
-        text attribute_one
-        text attribute_two
+        text name
+        text university_email
     }
-    second_classes {
+
+    administrators {
         integer id PK
-        integer first_class_id FK
-        text attribute_one
+        text name
+        text university_email
+    }
+
+    found_items {
+        integer id PK
+        integer student_id FK
+        text description
+    }
+
+    claims {
+        integer id PK
+        integer student_id FK
+        integer found_item_id FK
+        integer administrator_id FK
+        text supporting_information
         text status
     }
+
+    item_handovers {
+        integer id PK
+        integer claim_id FK, UK
+        integer administrator_id FK
+        date handover_date
+    }
+
 ```
 
 ## From the class diagram to the ERD
