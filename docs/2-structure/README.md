@@ -117,11 +117,25 @@ erDiagram
 
 | In the class diagram | In the ERD | Rule used |
 |---|---|---|
-| class `FirstClass` | table `first_classes` | a class becomes a table; its name is plural and lower-case |
-| `FirstClass "1" -- "0..*" SecondClass` | `second_classes.first_class_id` FK | one-to-many: the foreign key is on the "many" side |
-| _TODO_ | | |
-| _TODO_ | | |
+| class `Student` | table `students` | a class becomes a table; its name is plural and lower-case |
+| class `Administrator` | table `administrators` | a class becomes a table; its name is plural and lower-case |
+| class `FoundItem` | table `found_items` | a class becomes a table; its name is plural and snake_case |
+| class `Claim` | table `claims` | a class becomes a table; its name is plural and lower-case |
+| class `ItemHandover` | table `item_handovers` | a class becomes a table; its name is plural and snake_case |
+| `Student "1" -- "0..*" FoundItem` | `found_items.student_id` FK | one-to-many: the foreign key is on the "many" side |
+| `Student "1" -- "0..*" Claim` | `claims.student_id` FK | one-to-many: the foreign key is on the "many" side |
+| `FoundItem "1" -- "0..*" Claim` | `claims.found_item_id` FK | one-to-many: the foreign key is on the "many" side |
+| `Administrator "0..1" -- "0..*" Claim` | `claims.administrator_id` FK | one-to-many: the foreign key is on the "many" side; it is optional |
+| `Administrator "1" -- "0..*" ItemHandover` | `item_handovers.administrator_id` FK | one-to-many: the foreign key is on the "many" side |
+| `Claim "1" -- "0..1" ItemHandover` | `item_handovers.claim_id` FK, UK | one-to-one optional: a unique foreign key allows at most one handover per claim |
+| `status : ClaimStatus` | `claims.status` column | an enumeration becomes a text column with a fixed list of values |
+| `name`, `universityEmail` | `name`, `university_email` columns | an attribute becomes a column; camelCase becomes snake_case |
+| `description` | `found_items.description` | an attribute becomes a column |
+| `supportingInformation` | `claims.supporting_information` | an attribute becomes a column |
+| `handoverDate` | `item_handovers.handover_date` | an attribute becomes a column |
+
 
 **A rule the ERD cannot express — and where it will be enforced:**
 
-- _TODO_
+- Each found item can have at most one approved claim. This rule will be enforced by a partial unique index in the database on `found_item_id` for claims with the status `Approved`.
+
