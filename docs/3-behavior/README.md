@@ -1,8 +1,7 @@
+
 # Lab 3 — Behavior
 
 ## Sequence diagram: UC3 Submit Claim
-
-<!-- Replace the title with the number and the name of YOUR main use case — the one you specified in Lab 1. -->
 
 ```mermaid
 sequenceDiagram
@@ -12,25 +11,43 @@ sequenceDiagram
     participant DB as Database
     participant Mail as E-mail Notification Service
 
-    Student->>Web: Submit Claim for a found item
-    Web->>API: POST /claims with found item ID and supporting information
+    Student->>Web: Select found item
+    Web->>API: GET /found-items/{id}
     API->>DB: Find the selected item
     DB-->>API: Found item details
-    API->>DB: Check for an existing approved claim
-    DB-->>API: Existing approved claim status
+    API-->>Web: Found item details
+    Web-->>Student: Display found item description and available information
 
-    alt Required information is missing
+    Student->>Web: Provide supporting information and submit claim
+    Web->>API: POST /claims with found item ID and supporting information
+    API->>API: Validate required information
+
+    alt Required information is missing (3a)
         API-->>Web: 400 Bad Request, missing required information
         Web-->>Student: Ask student to complete the required information
-    else An approved claim already exists
-        API-->>Web: 409 Conflict, item is no longer available
-        Web-->>Student: Show that the item is no longer available
-    else Claim can be submitted
-        API->>DB: Save claim with status Submitted
-        DB-->>API: Claim saved
-        API-)Mail: Request notification to administrator
-        API-->>Web: 201 Created, claim details and status
-        Web-->>Student: Show claim and current status
+    else Required information is complete
+        API->>DB: Check for an existing approved claim
+        DB-->>API: Existing approved claim status
+
+        alt An approved claim already exists (4a)
+            API-->>Web: 409 Conflict, item is no longer available
+            Web-->>Student: Show that the item is no longer available
+        else No approved claim exists
+            API->>DB: Save claim with status Submitted
+            DB-->>API: Claim saved
+            API-->>Web: 201 Created, claim details and status
+            Web-->>Student: Show claim and current status
+
+            Note over API,Mail: Notification is sent asynchronously
+            API-)Mail: Request notification to administrator
+
+            opt Notification delivery fails later (6a)
+                Mail-)API: Report notification delivery failure
+                API->>DB: Schedule notification retry
+                DB-->>API: Retry scheduled
+                Note over API,DB: Claim remains Submitted
+            end
+        end
     end
 ```
 
@@ -38,14 +55,16 @@ How it follows the use case:
 
 | Use case | In the diagram |
 |---|---|
-| Steps 1–2: Student selects a found item; system displays its description and available information. | Student submits the claim; Web App sends the request; API retrieves the found item details from the Database. |
-| Step 3: Student provides supporting information and submits the claim. | `POST /claims` with found item ID and supporting information. |
-| Step 4: System checks required information and whether an approved claim already exists. | API checks the request and queries the Database. |
+| Step 1: Student selects a found item. | Student selects the item in the Web App. |
+| Step 2: System displays the item's description and available information. | Web App requests the item from API; API retrieves its details from Database and returns them to Student. |
+| Step 3: Student provides ownership-supporting information and submits the claim. | Student submits the form; Web App sends `POST /claims` with found item ID and supporting information. |
+| Step 4: System checks required information and whether an approved claim already exists. | API validates the required information and queries Database for an existing approved claim. |
 | Step 5: System stores the claim with status Submitted. | API saves the claim; Database confirms that it was saved. |
 | Step 6: System requests an email notification to the administrator. | API sends an asynchronous notification request to E-mail Notification Service. |
-| Step 7: System displays the claim and its current status. | Web App displays the claim details and status to Student. |
-| Extension 3a: Required information is missing. | The `alt` branch `Required information is missing` asks the student to complete the information. |
-| Extension 4a: An approved claim already exists. | The `alt` branch `An approved claim already exists` returns a conflict and informs the student. |
+| Step 7: System displays the claim and its current status. | Web App displays the claim details and current status to Student. |
+| Extension 3a: Required information is missing. | The `alt` branch returns an error and asks the student to complete the information. |
+| Extension 4a: An approved claim already exists. | The `alt` branch returns a conflict and informs the student that the item is no longer available. |
+| Extension 6a: E-mail Notification Service is unavailable. | The delivery failure is reported; API schedules a retry, while the claim remains Submitted. |
 
 ## State machine: SecondClass
 
