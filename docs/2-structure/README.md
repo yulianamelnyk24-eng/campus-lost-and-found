@@ -5,29 +5,48 @@
 ```mermaid
 classDiagram
     direction LR
-    class FirstClass {
-        attributeOne
-        attributeTwo
+
+    class Student
+
+    class Administrator
+
+    class FoundItem {
+        description
     }
-    class SecondClass {
-        attributeOne
-        status : SecondClassStatus
+
+    class Claim {
+        supportingInformation
+        status : ClaimStatus
     }
-    class SecondClassStatus {
+
+    class ItemHandover {
+        handoverDate
+    }
+
+    class ClaimStatus {
         <<enumeration>>
-        StateOne
-        StateTwo
-        StateThree
-        StateFour
+        Submitted
+        Approved
+        Rejected
+        Withdrawn
     }
-    FirstClass "1" -- "0..*" SecondClass : verb
-    SecondClass ..> SecondClassStatus
+
+    Student "1" -- "0..*" FoundItem : reports
+    Student "1" -- "0..*" Claim : submits
+    FoundItem "1" -- "0..*" Claim : is claimed in
+    Administrator "0..1" -- "0..*" Claim : reviews
+    Claim "1" -- "0..1" ItemHandover : results in
+
+    Claim ..> ClaimStatus : uses
 ```
 
 How to read it:
 
-- _TODO: one sentence for every association, in both directions. For example: "A Supervisor offers any number of
-  Topics; a topic has exactly one supervisor."_
+- One Student can report zero or many FoundItems; each FoundItem is reported by exactly one Student.
+- One Student can submit zero or many Claims; each Claim is submitted by exactly one Student.
+- One FoundItem can have zero or many Claims; each Claim is for exactly one FoundItem.
+- One Administrator can review zero or many Claims; each Claim is reviewed by zero or one Administrator.
+- One Claim can result in zero or one ItemHandover; each ItemHandover belongs to exactly one Claim.
 
 A rule that the diagram cannot show: _TODO (if you have one)_
 
