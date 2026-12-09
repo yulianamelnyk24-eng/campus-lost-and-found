@@ -20,3 +20,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 |**What I asked**Review my Class diagram and ERD for Lab 2 according to the assignment requirements. Check the classes, attributes, associations, multiplicities, ERD relationships, and mapping between the diagrams.
 | **What I accepted**I accepted the clarification that claims.administrator_id should be nullable because a claim may not yet have been reviewed. I also clarified that the administrator who records an item handover may differ from the administrator who reviews the claim.
 | **What I rejected, and why*I rejected suggestions to add extra classes such as Notification or AuditLog because they are not required by the current use cases. I kept the existing domain model because it already represents the system's main concepts and relationships.
+
+## Lab 3 — AI review: 09.12
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Review my sequence diagram, state machine, state-event table and test cases against the Lab 1 use case specification and Lab 2 class diagram. Check consistency, missing messages, state reachability, empty or inconsistent table cells, and possible dangerous event combinations. |
+| **What I accepted** | Corrected finding F1: a Claim cannot be withdrawn after approval because Lab 1 defines Withdrawn as a claim cancelled before approval or rejection. Identified concurrent approval of claims for the same found item as a risk and retained the partial unique index from Lab 2 as the database-level protection. Also noted possible conflicts between simultaneous approval and withdrawal, and duplicate notification retry tasks. |
+| **What I rejected, and why** | I did not change the sequence diagram or state machine because the review found no critical structural problems. The additional concurrency and notification scenarios were treated as implementation risks for Lab 5, not as reasons to add new states or transitions. |

@@ -99,7 +99,7 @@ The states are the values of the ClaimStatus enumeration in the [class diagram](
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| F1 | Approved × withdraw | The table shows that a Claim cannot be withdrawn after it has been approved. However, the current requirements do not explicitly define whether an approved claim can be withdrawn. | Keep Approved as a final state. A withdrawal attempt after approval is rejected. This is a project decision that prevents changing an already approved claim without a defined process. |
+| F1 | Approved × withdraw | The table confirms that a Claim cannot be withdrawn after approval. Lab 1 defines Withdrawn as a claim cancelled before it is approved or rejected. | Keep Approved as a final state. Reject withdrawal attempts after approval, consistently with the Claim definition in Lab 1. |
 | F2 | Submitted × approve | Two administrators could try to approve different claims for the same found item at nearly the same time. Both operations might pass an application-level check if they run concurrently. | Enforce BR-2 at the database level using the partial unique index defined in Lab 2. The system must allow at most one approved claim per found item. |
 
 ## Test cases derived from the state-event table
