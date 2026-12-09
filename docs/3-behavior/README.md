@@ -35,11 +35,12 @@ sequenceDiagram
         else No approved claim exists
             API->>DB: Save claim with status Submitted
             DB-->>API: Claim saved
-            API-->>Web: 201 Created, claim details and status
-            Web-->>Student: Show claim and current status
 
             Note over API,Mail: Notification is sent asynchronously
             API-)Mail: Request notification to administrator
+
+            API-->>Web: 201 Created, claim details and status
+            Web-->>Student: Show claim and current status
 
             opt Notification delivery fails later (6a)
                 Mail-)API: Report notification delivery failure
@@ -51,8 +52,7 @@ sequenceDiagram
     end
 ```
 
-How it follows the use case:
-
+## How it follows the use case
 
 | Use case | In the diagram |
 |---|---|
@@ -66,8 +66,6 @@ How it follows the use case:
 | Extension 3a: Required information is missing. | First `alt` branch: `400 Bad Request`; Web asks Student to complete the information. |
 | Extension 4a: An approved claim already exists. | Nested `alt` branch: `409 Conflict`; Web informs Student that the item is no longer available. |
 | Extension 6a: E-mail Notification Service is unavailable. | `Mail-)API: Report notification delivery failure`; API schedules a notification retry. The claim remains Submitted. |
-
-
 
 ## State machine: Claim
 
@@ -88,29 +86,28 @@ stateDiagram-v2
 
 The states are the values of the ClaimStatus enumeration in the [class diagram](../2-structure/README.md).
 
+## State-event table: Claim
 
-## State-event table
-
-Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an
-error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state).
-No cell stays empty.
-
-| State \ Event | eventOne | eventTwo | eventThree |
+| State \ Event | approve | reject | withdraw |
 |---|---|---|---|
-| **StateOne** | → StateTwo, if the guard holds; else reject | → StateFour | _TODO_ |
-| **StateTwo** | _TODO_ | _TODO_ | → StateThree |
-| **StateThree** | _TODO_ | _TODO_ | _TODO_ |
-| **StateFour** | _TODO_ | _TODO_ | _TODO_ |
+| Submitted | → Approved, if no other approved claim exists for this found item; otherwise reject | → Rejected | → Withdrawn |
+| Approved | ignore | reject | reject |
+| Rejected | reject | ignore | reject |
+| Withdrawn | reject | reject | ignore |
 
-## Findings
+## Findings from the state-event table
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | _TODO: State × event_ | _TODO: what you had not thought about_ | _TODO: what you decided, and what you changed in the diagram_ |
+| F1 | Approved × withdraw | The table shows that a Claim cannot be withdrawn after it has been approved. However, the current requirements do not explicitly define whether an approved claim can be withdrawn. | Keep Approved as a final state. A withdrawal attempt after approval is rejected. This is a project decision that prevents changing an already approved claim without a defined process. |
+| F2 | Submitted × approve | Two administrators could try to approve different claims for the same found item at nearly the same time. Both operations might pass an application-level check if they run concurrently. | Enforce BR-2 at the database level using the partial unique index defined in Lab 2. The system must allow at most one approved claim per found item. |
 
-## Tests that follow from the model (optional now — you automate at least one in Lab 5)
+## Test cases derived from the state-event table
 
-| Test | Events | Expected | Covers |
+| Test ID | Initial state | Event | Expected result |
 |---|---|---|---|
-| TC1 | _TODO_ | _TODO_ | the main path |
-| TC2 | _TODO_ | _TODO_ | a "reject" cell |
+| TC1 | Submitted | approve | Claim changes to Approved if no other approved claim exists for the found item. |
+| TC2 | Submitted | reject | Claim changes to Rejected. |
+| TC3 | Submitted | withdraw | Claim changes to Withdrawn. |
+| TC4 | Approved | withdraw | The operation is rejected and the Claim remains Approved (F1). |
+| TC5 | Submitted | approve, while another claim for the same found item is already approved | The operation is rejected and the Claim remains Submitted (F2 / BR-2). |
