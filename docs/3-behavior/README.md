@@ -68,22 +68,26 @@ How it follows the use case:
 | Extension 6a: E-mail Notification Service is unavailable. | `Mail-)API: Report notification delivery failure`; API schedules a notification retry. The claim remains Submitted. |
 
 
-## State machine: SecondClass
 
-<!-- Replace SecondClass with the name of YOUR entity with a life cycle. -->
+## State machine: Claim
 
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> StateOne : create
-    StateOne --> StateTwo : eventOne [guard] / effect
-    StateOne --> StateFour : eventTwo
-    StateTwo --> StateThree : eventThree
-    StateThree --> [*]
-    StateFour --> [*]
+
+    [*] --> Submitted : submit
+
+    Submitted --> Approved : approve [no other approved claim exists for this found item]
+    Submitted --> Rejected : reject
+    Submitted --> Withdrawn : withdraw
+
+    Approved --> [*]
+    Rejected --> [*]
+    Withdrawn --> [*]
 ```
 
-The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
+The states are the values of the ClaimStatus enumeration in the [class diagram](../2-structure/README.md).
+
 
 ## State-event table
 
