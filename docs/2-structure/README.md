@@ -1,3 +1,4 @@
+
 # Lab 2 — Structure and data
 
 ## Class diagram (domain model)
@@ -6,7 +7,10 @@
 classDiagram
     direction LR
 
-    class Student
+    class Student {
+        name
+        universityEmail
+    }
 
     class Administrator
 
@@ -35,6 +39,7 @@ classDiagram
     Student "1" -- "0..*" Claim : submits
     FoundItem "1" -- "0..*" Claim : is claimed in
     Administrator "0..1" -- "0..*" Claim : reviews
+    Administrator "1" -- "0..*" ItemHandover : records
     Claim "1" -- "0..1" ItemHandover : results in
 
     Claim ..> ClaimStatus : uses
@@ -46,6 +51,7 @@ How to read it:
 - One Student can submit zero or many Claims; each Claim is submitted by exactly one Student.
 - One FoundItem can have zero or many Claims; each Claim is for exactly one FoundItem.
 - One Administrator can review zero or many Claims; each Claim is reviewed by zero or one Administrator.
+- One Administrator can record zero or many ItemHandovers; each ItemHandover is recorded by exactly one Administrator.
 - One Claim can result in zero or one ItemHandover; each ItemHandover belongs to exactly one Claim.
 
 A rule that the diagram cannot show: _TODO (if you have one)_
