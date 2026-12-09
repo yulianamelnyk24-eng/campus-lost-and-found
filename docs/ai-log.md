@@ -4,13 +4,13 @@ One short entry per lab — a few honest lines are enough.
 If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
 Never give an AI tool passwords, keys or other people's personal data.
 
-## Lab 1 — TODO: date
+## Lab 1 — TODO: 09.12
 
 | | |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
+| **Tool**  ChatGPT
+| **What I asked** I provided the use-case-diagram.puml file and the specification of UC3 Submit Claim from docs/1-requirements/README.md. I asked ChatGPT to review the use case model without rewriting it. The prompt asked to check actor roles, use case names, system boundaries, specification steps, extensions, missing failure cases, and consistency between the diagram and specification. My own version was committed before the review.
+| **What I accepted** I accepted the finding that Manage Item Return is too broad and does not clearly describe a specific administrator goal. I also accepted the recommendation to clarify the notification retry behavior when the E-mail Notification Service is unavailable. These findings were checked against the use case naming rules and the requirement that extensions describe system behavior.
+| **What I rejected, and why** rejected the suggestion to add another extension for an unavailable found item because extension 4a already covers the case when the item has an approved claim. Adding another extension without a clearly defined additional business rule would duplicate or invent requirements. I also rejected changing the E-mail Notification Service from a supporting actor because it does not initiate use cases; it only sends notifications requested by the system.
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
