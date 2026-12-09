@@ -1,28 +1,36 @@
 # Lab 3 — Behavior
 
-## Sequence diagram: UC2 Do Something Else
+## Sequence diagram: UC3 Submit Claim
 
 <!-- Replace the title with the number and the name of YOUR main use case — the one you specified in Lab 1. -->
 
 ```mermaid
 sequenceDiagram
-    actor User as Role One
+    actor Student
     participant Web as Web App
     participant API
     participant DB as Database
+    participant Mail as E-mail Notification Service
 
-    User->>Web: do something
-    Web->>API: POST /things
-    API->>DB: read what the rule needs
-    DB-->>API: rows
-    alt the rule says no
-        API-->>Web: 409 Conflict, with the reason
-        Web-->>User: shows the reason
-    else it is allowed
-        API->>DB: insert the thing
-        DB-->>API: saved
-        API-->>Web: 201 Created, with the thing
-        Web-->>User: shows the result
+    Student->>Web: Submit Claim for a found item
+    Web->>API: POST /claims with found item ID and supporting information
+    API->>DB: Find the selected item
+    DB-->>API: Found item details
+    API->>DB: Check for an existing approved claim
+    DB-->>API: Existing approved claim status
+
+    alt Required information is missing
+        API-->>Web: 400 Bad Request, missing required information
+        Web-->>Student: Ask student to complete the required information
+    else An approved claim already exists
+        API-->>Web: 409 Conflict, item is no longer available
+        Web-->>Student: Show that the item is no longer available
+    else Claim can be submitted
+        API->>DB: Save claim with status Submitted
+        DB-->>API: Claim saved
+        API-)Mail: Request notification to administrator
+        API-->>Web: 201 Created, claim details and status
+        Web-->>Student: Show claim and current status
     end
 ```
 
@@ -30,8 +38,14 @@ How it follows the use case:
 
 | Use case | In the diagram |
 |---|---|
-| steps _TODO_ | _TODO: which messages_ |
-| extension _TODO_ | _TODO: which branch of `alt`_ |
+| Steps 1–2: Student selects a found item; system displays its description and available information. | Student submits the claim; Web App sends the request; API retrieves the found item details from the Database. |
+| Step 3: Student provides supporting information and submits the claim. | `POST /claims` with found item ID and supporting information. |
+| Step 4: System checks required information and whether an approved claim already exists. | API checks the request and queries the Database. |
+| Step 5: System stores the claim with status Submitted. | API saves the claim; Database confirms that it was saved. |
+| Step 6: System requests an email notification to the administrator. | API sends an asynchronous notification request to E-mail Notification Service. |
+| Step 7: System displays the claim and its current status. | Web App displays the claim details and status to Student. |
+| Extension 3a: Required information is missing. | The `alt` branch `Required information is missing` asks the student to complete the information. |
+| Extension 4a: An approved claim already exists. | The `alt` branch `An approved claim already exists` returns a conflict and informs the student. |
 
 ## State machine: SecondClass
 
