@@ -53,18 +53,20 @@ sequenceDiagram
 
 How it follows the use case:
 
+
 | Use case | In the diagram |
 |---|---|
-| Step 1: Student selects a found item. | Student selects the item in the Web App. |
-| Step 2: System displays the item's description and available information. | Web App requests the item from API; API retrieves its details from Database and returns them to Student. |
-| Step 3: Student provides ownership-supporting information and submits the claim. | Student submits the form; Web App sends `POST /claims` with found item ID and supporting information. |
-| Step 4: System checks required information and whether an approved claim already exists. | API validates the required information and queries Database for an existing approved claim. |
-| Step 5: System stores the claim with status Submitted. | API saves the claim; Database confirms that it was saved. |
-| Step 6: System requests an email notification to the administrator. | API sends an asynchronous notification request to E-mail Notification Service. |
-| Step 7: System displays the claim and its current status. | Web App displays the claim details and current status to Student. |
-| Extension 3a: Required information is missing. | The `alt` branch returns an error and asks the student to complete the information. |
-| Extension 4a: An approved claim already exists. | The `alt` branch returns a conflict and informs the student that the item is no longer available. |
-| Extension 6a: E-mail Notification Service is unavailable. | The delivery failure is reported; API schedules a retry, while the claim remains Submitted. |
+| Step 1: Student selects a found item. | `Student->>Web: Select found item` |
+| Step 2: System displays the item's description and available information. | `Web->>API: GET /found-items/{id}`; API retrieves item details from DB and returns them to Web. |
+| Step 3: Student provides ownership-supporting information and submits the claim. | `Student->>Web: Provide supporting information and submit claim`; `Web->>API: POST /claims` |
+| Step 4: System checks required information and whether an approved claim already exists. | `API->>API: Validate required information`; `API->>DB: Check for an existing approved claim` |
+| Step 5: System stores the claim with status Submitted. | `API->>DB: Save claim with status Submitted`; DB confirms that it was saved. |
+| Step 6: System requests an email notification to the administrator. | `API-)Mail: Request notification to administrator` |
+| Step 7: System displays the claim and its current status. | `API-->>Web: 201 Created`; `Web-->>Student: Show claim and current status` |
+| Extension 3a: Required information is missing. | First `alt` branch: `400 Bad Request`; Web asks Student to complete the information. |
+| Extension 4a: An approved claim already exists. | Nested `alt` branch: `409 Conflict`; Web informs Student that the item is no longer available. |
+| Extension 6a: E-mail Notification Service is unavailable. | `Mail-)API: Report notification delivery failure`; API schedules a notification retry. The claim remains Submitted. |
+
 
 ## State machine: SecondClass
 
