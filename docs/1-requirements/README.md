@@ -9,7 +9,7 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 | Actor | Kind | What they want from the system |
 |---|---|---|
 | **Student** | primary, a person | Browse found items, report found items and submit or withdraw claims to recover lost belongings. |
-| **Administrator** | primary, a person | Review submitted claims, approve or reject them and manage the return of found items. |
+| **Administrator** | primary, a person | Review submitted claims, approve or reject them and record the handover of found items to their owners. |
 | **E-mail Notification Service** | supporting, an external system | Send e-mail notifications to students and administrators about claim submissions and decisions. |
 
 ## Use case specification: UC3 Submit Claim

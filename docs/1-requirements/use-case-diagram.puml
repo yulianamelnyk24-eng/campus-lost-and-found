@@ -1,5 +1,4 @@
-
-@startuml use-case-diagram
+@startuml
 left to right direction
 skinparam packageStyle rectangle
 
@@ -13,7 +12,7 @@ rectangle "Campus Lost & Found" {
     usecase "Submit Claim" as UC3
     usecase "Withdraw Claim" as UC4
     usecase "Review Claim" as UC5
-    usecase "Manage Item Return" as UC6
+    usecase "Record Item Handover" as UC6
 }
 
 actor "E-mail Notification\nService" as Email <<system>>
@@ -28,5 +27,4 @@ Admin -- UC6
 
 UC3 -- Email
 UC5 -- Email
-
 @enduml
