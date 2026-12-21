@@ -38,3 +38,27 @@ def create_claim(request: ClaimRequest):
 
     except NotAllowed as error:
         raise HTTPException(status_code=409, detail=str(error))
+
+@app.get("/claims/{claim_id}")
+def get_claim(claim_id: int):
+    import sqlite3
+
+    db = sqlite3.connect(DATABASE_PATH)
+    db.row_factory = sqlite3.Row
+
+    try:
+        claim = db.execute(
+            "SELECT * FROM claims WHERE id = ?",
+            (claim_id,)
+        ).fetchone()
+
+        if claim is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Claim not found"
+            )
+
+        return dict(claim)
+
+    finally:
+        db.close()
