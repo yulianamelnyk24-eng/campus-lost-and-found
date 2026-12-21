@@ -1,7 +1,6 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that one model**, exported from it.
 
 ## System context view
 
@@ -13,22 +12,21 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, CSS, JavaScript | Provides the user interface for students and administrators to browse found items, submit claims, review claims and record item handovers. |
+| **API** | Python, FastAPI | Validates requests, applies business rules, processes claims, coordinates data storage and requests email notifications. |
+| **Database** | SQLite | Stores students, administrators, found items, claims and item handovers. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Keep claim submission independent of email delivery
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** When a student submits a claim, the system must store it with the Submitted status and request an email notification for the administrator. Lab 1 extension 6a states that if the email service is unavailable, the claim must remain Submitted and the system must schedule a notification retry.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** The API stores the claim before requesting an email notification. If notification delivery fails, the API keeps the claim in the Submitted state and schedules a retry.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ A temporary email service failure does not prevent a student from submitting a claim or cause the claim to be lost.
+- ✗ The API must handle notification failures and retry scheduling, which adds implementation complexity.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Requiring successful email delivery before storing the claim was rejected because an unavailable email service would prevent claim submission, contrary to extension 6a in Lab 1.
