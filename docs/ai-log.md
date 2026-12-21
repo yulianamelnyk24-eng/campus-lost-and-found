@@ -29,3 +29,9 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Review my sequence diagram, state machine, state-event table and test cases against the Lab 1 use case specification and Lab 2 class diagram. Check consistency, missing messages, state reachability, empty or inconsistent table cells, and possible dangerous event combinations. |
 | **What I accepted** | Corrected finding F1: a Claim cannot be withdrawn after approval because Lab 1 defines Withdrawn as a claim cancelled before approval or rejection. Identified concurrent approval of claims for the same found item as a risk and retained the partial unique index from Lab 2 as the database-level protection. Also noted possible conflicts between simultaneous approval and withdrawal, and duplicate notification retry tasks. |
 | **What I rejected, and why** | I did not change the sequence diagram or state machine because the review found no critical structural problems. The additional concurrency and notification scenarios were treated as implementation risks for Lab 5, not as reasons to add new states or transitions. |
+
+## Lab 4 — AI review: 21.12
+
+| Tool | What I asked | What I accepted | What I rejected, and why |
+|---|---|---|---|
+| ChatGPT | Review my Structurizr DSL model, C4 views and ADR-001 against the use case and sequence diagrams. | I clarified that the API handles business rules and validates requests, while the Database enforces data integrity constraints, including BR-2. I also checked the terminology for item handover across the diagrams. | I rejected suggestions to add more containers, such as a message broker, cache or API gateway, because the existing Web App, API and Database are sufficient for this project. Additional containers would increase deployment and maintenance complexity without a clear requirement. |

@@ -2,8 +2,7 @@ workspace "Campus Lost & Found" "A university system for reporting found items, 
 
  model {
     student = person "Student" "Browses found items, reports found items and submits or withdraws claims."
-    administrator = person "Administrator" "Reviews claims and records item handovers."
-
+   administrator = person "Administrator" "Reviews claims and records item handovers."
     campusLostAndFound = softwareSystem "Campus Lost & Found" "A university system for reporting found items, submitting claims and managing item handovers." {
         webApp = container "Web App" "Provides the user interface for students and administrators." "HTML, CSS, JavaScript"
         api = container "API" "Validates requests, applies business rules and coordinates data storage and notifications." "Python, FastAPI"

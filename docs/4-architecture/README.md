@@ -23,7 +23,7 @@ The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Bo
 
 **Context.** The system has important business rules, including BR-1 (only authenticated university students can submit claims) and BR-2 (each found item can have at most one approved claim). These rules must be applied whenever a request is processed, regardless of which user interface sends it.
 
-**Decision.** The API handles all business rules and validates requests. The Web App only provides the user interface and sends requests to the API.
+**Decision.** The API handles all business rules and validates requests. The Web App only provides the user interface and sends requests to the API. The Database enforces data integrity constraints, including the rule that each found item can have at most one approved claim.
 
 **Consequences.**
 
