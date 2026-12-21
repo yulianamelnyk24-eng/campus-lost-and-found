@@ -16,17 +16,20 @@ The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Bo
 | **API** | Python, FastAPI | All business rules: validating claim submissions, checking whether an item already has an approved claim, managing claim status transitions and coordinating notifications. |
 | **Database** | SQLite | Everything the system must remember: students, administrators, found items, claims, claim statuses and item handovers. |
 
-## ADR-001 — Keep claim submission independent of email delivery
+
+## ADR-001 — Keep business rules in the API
 
 **Status:** accepted
 
-**Context.** When a student submits a claim, the system must store it with the Submitted status and request an email notification for the administrator. Lab 1 extension 6a states that if the email service is unavailable, the claim must remain Submitted and the system must schedule a notification retry.
+**Context.** The system has important business rules, including BR-1 (only authenticated university students can submit claims) and BR-2 (each found item can have at most one approved claim). These rules must be applied whenever a request is processed, regardless of which user interface sends it.
 
-**Decision.** The API stores the claim before requesting an email notification. If notification delivery fails, the API keeps the claim in the Submitted state and schedules a retry.
+**Decision.** The API handles all business rules and validates requests. The Web App only provides the user interface and sends requests to the API.
 
 **Consequences.**
 
-- ✓ A temporary email service failure does not prevent a student from submitting a claim or cause the claim to be lost.
-- ✗ The API must handle notification failures and retry scheduling, which adds implementation complexity.
+- ✓ Business rules are centralized, so students and administrators use the same rules.
+- ✓ Changes to business rules can be made in the API without rewriting the user interface.
+- ✗ The Web App depends on the API to validate and process requests.
+- ✗ The API contains more responsibility and must be carefully tested.
 
-**Alternatives that were rejected.** Requiring successful email delivery before storing the claim was rejected because an unavailable email service would prevent claim submission, contrary to extension 6a in Lab 1.
+**Alternatives that were rejected.** Putting business rules in the Web App was rejected because rules could be bypassed by another client. Duplicating the rules in both the Web App and API was rejected because the implementations could become inconsistent.
