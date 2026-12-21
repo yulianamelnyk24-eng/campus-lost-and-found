@@ -19,7 +19,7 @@ sequenceDiagram
     Web-->>Student: Display found item description and available information
 
     Student->>Web: Provide supporting information and submit claim
-    Web->>API: POST /claims with found item ID and supporting information
+    Web->>API: POST /claims with student ID, found item ID and supporting information
     API->>API: Validate required information
 
     alt Required information is missing (3a)
@@ -58,7 +58,7 @@ sequenceDiagram
 |---|---|
 | Step 1: Student selects a found item. | `Student->>Web: Select found item` |
 | Step 2: System displays the item's description and available information. | `Web->>API: GET /found-items/{id}`; API retrieves item details from DB and returns them to Web. |
-| Step 3: Student provides ownership-supporting information and submits the claim. | `Student->>Web: Provide supporting information and submit claim`; `Web->>API: POST /claims` |
+| Step 3: Student provides ownership-supporting information and submits the claim. | `Student->>Web: Provide supporting information and submit claim; Web sends POST /claims with student ID, found item ID and supporting information.` |
 | Step 4: System checks required information and whether an approved claim already exists. | `API->>API: Validate required information`; `API->>DB: Check for an existing approved claim` |
 | Step 5: System stores the claim with status Submitted. | `API->>DB: Save claim with status Submitted`; DB confirms that it was saved. |
 | Step 6: System requests an email notification to the administrator. | `API-)Mail: Request notification to administrator` |
@@ -87,14 +87,12 @@ stateDiagram-v2
 The states are the values of the ClaimStatus enumeration in the [class diagram](../2-structure/README.md).
 
 ## State-event table: Claim
-
 | State \ Event | approve | reject | withdraw |
 |---|---|---|---|
 | Submitted | → Approved, if no other approved claim exists for this found item; otherwise reject | → Rejected | → Withdrawn |
-| Approved | ignore | reject | reject |
-| Rejected | reject | ignore | reject |
-| Withdrawn | reject | reject | ignore |
-
+| Approved | reject | reject | reject |
+| Rejected | reject | reject | reject |
+| Withdrawn | reject | reject | reject |
 ## Findings from the state-event table
 
 | # | Cell | What the table showed | Decision |
