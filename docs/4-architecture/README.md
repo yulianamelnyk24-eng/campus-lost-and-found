@@ -12,9 +12,9 @@ The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Bo
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | HTML, CSS, JavaScript | Provides the user interface for students and administrators to browse found items, submit claims, review claims and record item handovers. |
-| **API** | Python, FastAPI | Validates requests, applies business rules, processes claims, coordinates data storage and requests email notifications. |
-| **Database** | SQLite | Stores students, administrators, found items, claims and item handovers. |
+| **Web App** | HTML, CSS, JavaScript | The pages that students and administrators use to browse found items, submit claims, review claims and record item handovers; no business rules. |
+| **API** | Python, FastAPI | All business rules: validating claim submissions, checking whether an item already has an approved claim, managing claim status transitions and coordinating notifications. |
+| **Database** | SQLite | Everything the system must remember: students, administrators, found items, claims, claim statuses and item handovers. |
 
 ## ADR-001 — Keep claim submission independent of email delivery
 
